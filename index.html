@@ -1,0 +1,1813 @@
+
+<!DOCTYPE html>
+<html lang="pt"       >
+<head>
+   <title>Modelo - GLPI</title>
+
+   <meta charset="utf-8" />
+
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <meta name="robots" content="noindex, nofollow" />
+
+   <meta property="glpi:csrf_token" content="031639a250151c1f4d5ccb02c64c878a8d5acc6f93a1fe4a24cc102f6449ab31" />
+
+         <link rel="stylesheet" type="text/css" href="/public/lib/base.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/public/lib/leaflet.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/public/lib/flatpickr.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/public/lib/flatpickr/themes/dark.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/public/lib/photoswipe.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/public/lib/gridstack.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/css_compiled/css_standalone_gridstack-grids.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/public/lib/chartist.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/css_compiled/css_standalone_chartist.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+         <link rel="stylesheet" type="text/css" href="/marketplace/datainjection/css/datainjection.css?v=df4f6a46febc46750174e9a5815bbaad3aeb7ca4" />
+         <link rel="stylesheet" type="text/css" href="/css_compiled/css_palettes_auror_dark.min.css?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145" />
+   
+   
+
+   <link rel="shortcut icon" type="images/x-icon" href="/pics/favicon.ico" />
+
+         <script type="text/javascript" src="/public/lib/base.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/webkit_fix.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/common.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+   
+         <script type="module" src="/js/modules/Search/ResultsView.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="module" src="/js/modules/Search/Table.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+   
+   <script type="text/javascript">
+//<![CDATA[
+
+         $(function() {
+            i18n.setLocale('pt_BR');
+         });            $(function() {
+               $.ajax({
+                  type: 'GET',
+                  url: '/front/locale.php?domain=glpi&v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145',
+                  success: function(json) {
+                     i18n.loadJSON(json, 'glpi');
+                  }
+               });
+            });            $(function() {
+               $.ajax({
+                  type: 'GET',
+                  url: '/front/locale.php?domain=glpiinventory&v=9b7b00c3e36fccb12fe5cec47643a12917df20da',
+                  success: function(json) {
+                     i18n.loadJSON(json, 'glpiinventory');
+                  }
+               });
+            });            $(function() {
+               $.ajax({
+                  type: 'GET',
+                  url: '/front/locale.php?domain=datainjection&v=df4f6a46febc46750174e9a5815bbaad3aeb7ca4',
+                  success: function(json) {
+                     i18n.loadJSON(json, 'datainjection');
+                  }
+               });
+            });
+
+//]]>
+</script>
+</head>
+
+
+
+<body class=" vertical-layout ">
+      
+
+   
+
+
+    <div class="toast-container bottom-0 end-0 p-3 messages_after_redirect" id="messages_after_redirect">
+            
+
+        <script type="text/javascript">
+        var initMessagesAfterRedirectToasts = function() {
+            var toastElList = [].slice.call(document.querySelectorAll('#messages_after_redirect .toast:not(.show)'));
+            var toastList = toastElList.map(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl, {
+                    delay: 10000,
+                })
+                toast.show()
+
+                $(toastEl).on('hidden.bs.toast', function () {
+                    $(toastEl).remove();
+                });
+
+                return toast;
+            });
+        }
+        $(function() {
+            initMessagesAfterRedirectToasts();
+        });
+        </script>
+    </div>
+
+
+   <div class="page">
+
+            <aside class="navbar navbar-vertical navbar-expand-lg sticky-lg-top sidebar">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
+               <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <a href="/front/central.php" accesskey="1" title="Home"
+               class="navbar-brand">
+               <span class="glpi-logo"></span>
+            </a>
+
+                           <span class="d-none d-lg-inline-block">
+                   
+        
+   <button class="btn btn-icon btn-sm btn-ghost-secondary trigger-fuzzy justify-content-start mb-md-2 ps-1"
+           title="Ctrl+Alt+G"
+           data-bs-toggle="tooltip"
+           data-bs-placement="right">
+      <i class="ti ti-arrow-big-right me-1"></i>
+      <span class="menu-label ">
+         Encontrar um menu
+      </span>
+   </button>
+
+               </span>
+            
+                                          <div class="d-lg-none">
+                  
+
+<div class="btn-group">
+         <div class="navbar-nav flex-row order-md-last user-menu">
+         <div class="nav-item dropdown">
+            <a href="#" class="nav-link d-flex lh-1 text-reset p-1 dropdown-toggle user-menu-dropdown-toggle "
+               data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                 <div class="pe-2 d-none d-xl-block">
+                     <div>Super-Admin</div>
+                                          <div class="mt-1 small text-muted" title="Entidade raiz (estrutura de árvore)"
+                          data-bs-toggle="tooltip" data-bs-placement="bottom">
+                        ...ade raiz (estrutura de árvore)
+                     </div>
+                  </div>
+
+                  
+
+
+<span class="avatar  rounded"
+      style=" background-color: #b8e87d">
+            G
+   </span>
+
+
+                           </a>
+            <div class="dropdown-menu dropdown-menu-end mt-1 dropdown-menu-arrow animate__animated animate__fadeInRight">
+               <h6 class="dropdown-header">glpi</h6>
+
+                                 
+
+<div class="dropdown dropstart">
+    <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <i class="ti ti-user-check"></i>
+        Super-Admin
+    </button>
+    <div class="dropdown-menu" data-bs-popper="none">
+        <span class="dropdown-header">Perfis</span>
+                    <a class="dropdown-item active" href="/front/central.php?newprofile=4">
+                <i class="ti ti-user-check"></i>
+                Super-Admin
+            </a>
+            </div>
+</div>
+
+
+    <span class="dropdown-item dropdown-item-text" title="Entidade raiz (estrutura de árvore)">
+        <i class="fa-fw ti ti-stack"></i>
+        Entidade raiz (estrutura de árvore)
+    </span>
+
+
+                  <div class="dropdown-divider"></div>
+
+                                       <a href="/ajax/switchdebug.php"
+                        class="dropdown-item "
+                        title="Alterar o modo">
+                        <i class="ti fa-fw ti-bug debug"></i>
+                        Modo de depuração desativado
+                     </a>
+                                 
+               
+               <div class="dropdown-item">
+                  <i class="ti fa-fw ti-language"></i>
+                  <form method='post' name='switchlang' action='/front/user.form.php' autocomplete='off'><select name='language' id='dropdown_language125972634' class="form-select" onChange='this.form.submit()' size='1'><option value='ar_SA'>العَرَبِيَّةُ</option><option value='bg_BG'>Български</option><option value='id_ID'>Bahasa Indonesia</option><option value='ms_MY'>Bahasa Melayu</option><option value='ca_ES'>Catal&agrave;</option><option value='cs_CZ'>Če&scaron;tina</option><option value='de_DE'>Deutsch</option><option value='da_DK'>Dansk</option><option value='et_EE'>Eesti</option><option value='en_GB'>English</option><option value='en_US'>English (US)</option><option value='es_AR'>Espa&ntilde;ol (Argentina)</option><option value='es_EC'>Espa&ntilde;ol (Ecuador)</option><option value='es_CO'>Espa&ntilde;ol (Colombia)</option><option value='es_ES'>Espa&ntilde;ol (Espa&ntilde;a)</option><option value='es_419'>Espa&ntilde;ol (Am&eacute;rica Latina)</option><option value='es_MX'>Espa&ntilde;ol (Mexico)</option><option value='es_VE'>Espa&ntilde;ol (Venezuela)</option><option value='eu_ES'>Euskara</option><option value='fr_FR'>Fran&ccedil;ais</option><option value='fr_CA'>Fran&ccedil;ais (Canada)</option><option value='fr_BE'>Fran&ccedil;ais (Belgique)</option><option value='gl_ES'>Galego</option><option value='el_GR'>&Epsilon;&lambda;&lambda;&eta;&nu;&iota;&kappa;ά</option><option value='he_IL'>עברית</option><option value='hi_IN'>हिन्दी</option><option value='hr_HR'>Hrvatski</option><option value='hu_HU'>Magyar</option><option value='it_IT'>Italiano</option><option value='kn'>ಕನ್ನಡ</option><option value='lv_LV'>Latvie&scaron;u</option><option value='lt_LT'>Lietuvių</option><option value='mn_MN'>Монгол хэл</option><option value='nl_NL'>Nederlands</option><option value='nl_BE'>Flemish</option><option value='nb_NO'>Norsk (Bokm&aring;l)</option><option value='nn_NO'>Norsk (Nynorsk)</option><option value='fa_IR'>فارسی</option><option value='pl_PL'>Polski</option><option value='pt_PT'>Portugu&ecirc;s</option><option value='pt_BR' selected>Portugu&ecirc;s do Brasil</option><option value='ro_RO'>Rom&acirc;nă</option><option value='ru_RU'>Русский</option><option value='sk_SK'>Slovenčina</option><option value='sl_SI'>Sloven&scaron;čina</option><option value='sr_RS'>Srpski</option><option value='fi_FI'>Suomi</option><option value='sv_SE'>Svenska</option><option value='vi_VN'>Tiếng Việt</option><option value='th_TH'>ภาษาไทย</option><option value='tr_TR'>T&uuml;rk&ccedil;e</option><option value='uk_UA'>Українська</option><option value='ja_JP'>日本語</option><option value='zh_CN'>简体中文</option><option value='zh_TW'>繁體中文</option><option value='ko_KR'>한국/韓國</option><option value='zh_HK'>香港</option><option value='be_BY'>Belarussian</option><option value='is_IS'>&iacute;slenska</option><option value='eo'>Esperanto</option></select><script type="text/javascript">
+//<![CDATA[
+
+$(function() {
+         const select2_el = $('#dropdown_language125972634').select2({
+            
+            width: '',
+            dropdownAutoWidth: true,
+            dropdownParent: $('#dropdown_language125972634').closest('div.modal, div.dropdown-menu, body'),
+            quietMillis: 100,
+            minimumResultsForSearch: 10,
+            matcher: function(params, data) {
+               // store last search in the global var
+               query = params;
+
+               // If there are no search terms, return all of the data
+               if ($.trim(params.term) === '') {
+                  return data;
+               }
+
+               var searched_term = getTextWithoutDiacriticalMarks(params.term);
+               var data_text = typeof(data.text) === 'string'
+                  ? getTextWithoutDiacriticalMarks(data.text)
+                  : '';
+               var select2_fuzzy_opts = {
+                  pre: '<span class="select2-rendered__match">',
+                  post: '</span>',
+               };
+
+               if (data_text.indexOf('>') !== -1 || data_text.indexOf('<') !== -1) {
+                  // escape text, if it contains chevrons (can already be escaped prior to this point :/)
+                  data_text = jQuery.fn.select2.defaults.defaults.escapeMarkup(data_text);
+               }
+
+               // Skip if there is no 'children' property
+               if (typeof data.children === 'undefined') {
+                  var match  = fuzzy.match(searched_term, data_text, select2_fuzzy_opts);
+                  if (match == null) {
+                     return false;
+                  }
+                  data.rendered_text = match.rendered_text;
+                  data.score = match.score;
+                  return data;
+               }
+
+               // `data.children` contains the actual options that we are matching against
+               // also check in `data.text` (optgroup title)
+               var filteredChildren = [];
+
+               $.each(data.children, function (idx, child) {
+                  var child_text = typeof(child.text) === 'string'
+                     ? getTextWithoutDiacriticalMarks(child.text)
+                     : '';
+
+                  if (child_text.indexOf('>') !== -1 || child_text.indexOf('<') !== -1) {
+                     // escape text, if it contains chevrons (can already be escaped prior to this point :/)
+                     child_text = jQuery.fn.select2.defaults.defaults.escapeMarkup(child_text);
+                  }
+
+                  var match_child = fuzzy.match(searched_term, child_text, select2_fuzzy_opts);
+                  var match_text  = fuzzy.match(searched_term, data_text, select2_fuzzy_opts);
+                  if (match_child !== null || match_text !== null) {
+                     if (match_text !== null) {
+                        data.score         = match_text.score;
+                        data.rendered_text = match_text.rendered;
+                     }
+
+                     if (match_child !== null) {
+                        child.score         = match_child.score;
+                        child.rendered_text = match_child.rendered;
+                     }
+                     filteredChildren.push(child);
+                  }
+               });
+
+               // If we matched any of the group's children, then set the matched children on the group
+               // and return the group object
+               if (filteredChildren.length) {
+                  var modifiedData = $.extend({}, data, true);
+                  modifiedData.children = filteredChildren;
+
+                  // You can return modified objects from here
+                  // This includes matching the `children` how you want in nested data sets
+                  return modifiedData;
+               }
+
+               // Return `null` if the term should not be displayed
+               return null;
+            },
+            templateResult: templateResult,
+            templateSelection: templateSelection,
+         })
+         .bind('setValue', function(e, value) {
+            $('#dropdown_language125972634').val(value).trigger('change');
+         })
+         $('label[for=dropdown_language125972634]').on('click', function(){ $('#dropdown_language125972634').select2('open'); });
+         $('#dropdown_language125972634').on('select2:open', function(e){
+            const search_input = document.querySelector(`.select2-search__field[aria-controls='select2-${e.target.id}-results']`);
+            if (search_input) {
+               search_input.focus();
+            }
+         });
+      });
+
+//]]>
+</script><input type="hidden" name="_glpi_csrf_token" value="d01160304c66a3cb2d15dc2e7dd2d15050d604790ec9ac2caa964cfc0ada6b95" /></form>
+               </div>
+
+               <div class="dropdown-divider"></div>
+
+               <a href="http://glpi-project.org/documentation" class="dropdown-item" title="Ajuda">
+                  <i class="ti fa-fw ti-help"></i>
+                  Ajuda
+               </a>
+
+               <a href="#" class="dropdown-item" title="Sobre"
+                  id="show_about_modal_1841543898">
+                  <i class="ti fa-fw ti-info-circle"></i>
+                  Sobre
+                                 </a>
+
+               <div class="dropdown-divider"></div>
+
+               <a href="/front/preference.php" class="dropdown-item" title="Minhas configurações">
+                  <i class="ti fa-fw ti-adjustments-alt"></i>
+                  Minhas configurações
+               </a>
+               <a href="/front/logout.php" class="dropdown-item" title="Sair">
+                  <i class="ti fa-fw ti-logout"></i>
+                  Sair
+               </a>
+            </div>
+         </div>
+      </div>
+
+      <div class="modal fade" id="about_modal_1841543898" role="dialog">
+         <div class="modal-dialog">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h4 class="modal-title">Sobre</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+               </div>
+               <div class="modal-body">
+                  <p><a href="http://glpi-project.org/" title="Powered by Teclib and contributors" class="copyright">
+                     GLPI 10.0.15
+                     Copyright (C) 2015-2024 Teclib' and contributors
+                  </a></p>
+                                 </div>
+            </div>
+         </div>
+      </div>
+
+   </div>
+
+<script type="text/javascript">
+$(function() {
+   $("#show_about_modal_1841543898").click(function(e) {
+      e.preventDefault();
+      $("#about_modal_1841543898").remove().modal("show");
+   });
+});
+</script>
+
+               </div>
+            
+                           <div class="collapse navbar-collapse" id="navbar-menu">
+                   <span class="d-inline-block d-lg-none ms-2">
+                       
+        
+   <button class="btn btn-icon btn-sm btn-ghost-secondary trigger-fuzzy justify-content-start mb-md-2 ps-1"
+           title="Ctrl+Alt+G"
+           data-bs-toggle="tooltip"
+           data-bs-placement="right">
+      <i class="ti ti-arrow-big-right me-1"></i>
+      <span class="menu-label ">
+         Encontrar um menu
+      </span>
+   </button>
+
+                   </span>
+                   
+
+<ul class="navbar-nav" id="menu_1642638970">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     <li class="nav-item dropdown "
+       title="Ativos">
+      <a class="nav-link dropdown-toggle  "
+         data-bs-toggle="dropdown" role="button"
+         aria-expanded="false">
+         <i class="fa-fw ti ti-package"></i>
+         <span class="menu-label">Ativos</span>
+      </a>
+      <div class="dropdown-menu animate__animated animate__fadeInLeft ">
+         <h6 class="dropdown-header">Ativos</h6>
+         <div class="dropdown-menu-columns">
+            <div class="dropdown-menu-column">
+                                       <a class="dropdown-item"
+                  href="/front/dashboard_assets.php">
+                  <i class="ti ti-dashboard"></i>
+                  Dashboard
+               </a>
+                                                      <a class="dropdown-item "
+                  href="/front/computer.php"
+                  accesskey="o" title="Computadores">
+                  <i class="fa-fw ti ti-device-laptop"></i>
+                  <span class='text-wrap'>
+                     C<u>o</u>mputadores
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/monitor.php"
+                  accesskey="" title="Monitores">
+                  <i class="fa-fw ti ti-device-desktop"></i>
+                  <span class='text-wrap'>
+                     Monitores
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/software.php"
+                  accesskey="s" title="Softwares">
+                  <i class="fa-fw ti ti-apps"></i>
+                  <span class='text-wrap'>
+                     <u>S</u>oftwares
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/networkequipment.php"
+                  accesskey="" title="Dispositivos de rede">
+                  <i class="fa-fw fas fa-network-wired"></i>
+                  <span class='text-wrap'>
+                     Dispositivos de rede
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/peripheral.php"
+                  accesskey="" title="Dispositivos">
+                  <i class="fa-fw fab fa-usb"></i>
+                  <span class='text-wrap'>
+                     Dispositivos
+                  </span>
+               </a>
+               
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/printer.php"
+                  accesskey="" title="Impressoras">
+                  <i class="fa-fw ti ti-printer"></i>
+                  <span class='text-wrap'>
+                     Impressoras
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/cartridgeitem.php"
+                  accesskey="" title="Cartuchos">
+                  <i class="fa-fw ti ti-droplet-half-2-filled"></i>
+                  <span class='text-wrap'>
+                     Cartuchos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/consumableitem.php"
+                  accesskey="" title="Insumos">
+                  <i class="fa-fw ti ti-package"></i>
+                  <span class='text-wrap'>
+                     Insumos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/phone.php"
+                  accesskey="" title="Telefones">
+                  <i class="fa-fw ti ti-phone"></i>
+                  <span class='text-wrap'>
+                     Telefones
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/rack.php"
+                  accesskey="" title="Racks">
+                  <i class="fa-fw ti ti-server"></i>
+                  <span class='text-wrap'>
+                     Racks
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/enclosure.php"
+                  accesskey="" title="Chassis">
+                  <i class="fa-fw ti ti-columns"></i>
+                  <span class='text-wrap'>
+                     Chassis
+                  </span>
+               </a>
+               
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/pdu.php"
+                  accesskey="" title="PDUs">
+                  <i class="fa-fw ti ti-plug"></i>
+                  <span class='text-wrap'>
+                     PDUs
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/passivedcequipment.php"
+                  accesskey="" title="Dispositivos passivos">
+                  <i class="fa-fw ti ti-layout-navbar"></i>
+                  <span class='text-wrap'>
+                     Dispositivos passivos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/unmanaged.php"
+                  accesskey="" title="Dispositivos não gerenciados">
+                  <i class="fa-fw ti ti-question-mark"></i>
+                  <span class='text-wrap'>
+                     Dispositivos não gerenciados
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/cable.php"
+                  accesskey="" title="Cabos">
+                  <i class="fa-fw ti ti-line"></i>
+                  <span class='text-wrap'>
+                     Cabos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/item_device.php?itemtype=Item_DeviceSimcard"
+                  accesskey="" title="Cartão SIM itens">
+                  <i class="fa-fw fas fa-sim-card"></i>
+                  <span class='text-wrap'>
+                     Cartão SIM itens
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/allassets.php"
+                  accesskey="" title="Global">
+                  <i class="fa-fw fas fa-list"></i>
+                  <span class='text-wrap'>
+                     Global
+                  </span>
+               </a>
+               
+                                                      </div>
+         </div>
+      </div>
+   </li>
+                                                                                                                                                                                                                                                                                                                                                   <li class="nav-item dropdown "
+       title="Assistência">
+      <a class="nav-link dropdown-toggle  "
+         data-bs-toggle="dropdown" role="button"
+         aria-expanded="false">
+         <i class="fa-fw ti ti-headset"></i>
+         <span class="menu-label">Assistência</span>
+      </a>
+      <div class="dropdown-menu animate__animated animate__fadeInLeft ">
+         <h6 class="dropdown-header">Assistência</h6>
+         <div class="dropdown-menu-columns">
+            <div class="dropdown-menu-column">
+                                       <a class="dropdown-item"
+                  href="/front/dashboard_helpdesk.php">
+                  <i class="ti ti-dashboard"></i>
+                  Dashboard
+               </a>
+                                                      <a class="dropdown-item "
+                  href="/front/ticket.php"
+                  accesskey="t" title="Chamados">
+                  <i class="fa-fw ti ti-alert-circle"></i>
+                  <span class='text-wrap'>
+                     Chamados
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/ticket.form.php"
+                  accesskey="" title="Criar chamado">
+                  <i class="fa-fw ti ti-plus"></i>
+                  <span class='text-wrap'>
+                     Criar chamado
+                  </span>
+               </a>
+               
+                                                         
+                                                                        <a class="dropdown-item "
+                  href="/front/problem.php"
+                  accesskey="" title="Problemas">
+                  <i class="fa-fw ti ti-alert-triangle"></i>
+                  <span class='text-wrap'>
+                     Problemas
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/change.php"
+                  accesskey="" title="Mudanças">
+                  <i class="fa-fw ti ti-clipboard-check"></i>
+                  <span class='text-wrap'>
+                     Mudanças
+                  </span>
+               </a>
+               
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/planning.php"
+                  accesskey="p" title="Planejamento">
+                  <i class="fa-fw ti ti-calendar-time"></i>
+                  <span class='text-wrap'>
+                     <u>P</u>lanejamento
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/stat.php"
+                  accesskey="a" title="Estatísticas">
+                  <i class="fa-fw ti ti-chart-pie"></i>
+                  <span class='text-wrap'>
+                     Est<u>a</u>tísticas
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/ticketrecurrent.php"
+                  accesskey="n" title="Chamados recorrentes">
+                  <i class="fa-fw ti ti-alarm"></i>
+                  <span class='text-wrap'>
+                     Chamados recorre<u>n</u>tes
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/recurrentchange.php"
+                  accesskey="n" title="Mudanças recorrentes">
+                  <i class="fa-fw ti ti-alarm"></i>
+                  <span class='text-wrap'>
+                     Muda<u>n</u>ças recorrentes
+                  </span>
+               </a>
+               
+                                                      </div>
+         </div>
+      </div>
+   </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li class="nav-item dropdown "
+       title="Gerência">
+      <a class="nav-link dropdown-toggle  "
+         data-bs-toggle="dropdown" role="button"
+         aria-expanded="false">
+         <i class="fa-fw ti ti-wallet"></i>
+         <span class="menu-label">Gerência</span>
+      </a>
+      <div class="dropdown-menu animate__animated animate__fadeInLeft ">
+         <h6 class="dropdown-header">Gerência</h6>
+         <div class="dropdown-menu-columns">
+            <div class="dropdown-menu-column">
+                                                                  <a class="dropdown-item "
+                  href="/front/softwarelicense.php"
+                  accesskey="n" title="Licenças">
+                  <i class="fa-fw ti ti-key"></i>
+                  <span class='text-wrap'>
+                     Lice<u>n</u>ças
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/budget.php"
+                  accesskey="n" title="Orçamentos">
+                  <i class="fa-fw ti ti-calculator"></i>
+                  <span class='text-wrap'>
+                     Orçame<u>n</u>tos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/supplier.php"
+                  accesskey="" title="Fornecedores">
+                  <i class="fa-fw fas fa-dolly"></i>
+                  <span class='text-wrap'>
+                     Fornecedores
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/contact.php"
+                  accesskey="" title="Contatos">
+                  <i class="fa-fw fas fa-user-tie"></i>
+                  <span class='text-wrap'>
+                     Contatos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/contract.php"
+                  accesskey="" title="Contratos">
+                  <i class="fa-fw ti ti-writing-sign"></i>
+                  <span class='text-wrap'>
+                     Contratos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/document.php"
+                  accesskey="d" title="Documentos">
+                  <i class="fa-fw ti ti-files"></i>
+                  <span class='text-wrap'>
+                     <u>D</u>ocumentos
+                  </span>
+               </a>
+               
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/line.php"
+                  accesskey="" title="Linhas">
+                  <i class="fa-fw ti ti-phone-calling"></i>
+                  <span class='text-wrap'>
+                     Linhas
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/certificate.php"
+                  accesskey="" title="Certificados">
+                  <i class="fa-fw ti ti-certificate"></i>
+                  <span class='text-wrap'>
+                     Certificados
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/datacenter.php"
+                  accesskey="" title="Data centers">
+                  <i class="fa-fw ti ti-building-warehouse"></i>
+                  <span class='text-wrap'>
+                     Data centers
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/cluster.php"
+                  accesskey="" title="Clusters">
+                  <i class="fa-fw ti ti-hierarchy-2"></i>
+                  <span class='text-wrap'>
+                     Clusters
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/domain.php"
+                  accesskey="" title="Domínios">
+                  <i class="fa-fw fas fa-globe-americas"></i>
+                  <span class='text-wrap'>
+                     Domínios
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/appliance.php"
+                  accesskey="" title="Appliances">
+                  <i class="fa-fw ti ti-versions"></i>
+                  <span class='text-wrap'>
+                     Appliances
+                  </span>
+               </a>
+               
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/database.php"
+                  accesskey="" title="Bancos de dados">
+                  <i class="fa-fw ti ti-database"></i>
+                  <span class='text-wrap'>
+                     Bancos de dados
+                  </span>
+               </a>
+               
+                                                      </div>
+         </div>
+      </div>
+   </li>
+                                                                                                                                                                                                                                                                                                                                    <li class="nav-item dropdown active"
+       title="Ferramentas">
+      <a class="nav-link dropdown-toggle active show"
+         data-bs-toggle="dropdown" role="button"
+         aria-expanded="true">
+         <i class="fa-fw ti ti-briefcase"></i>
+         <span class="menu-label">Ferramentas</span>
+      </a>
+      <div class="dropdown-menu  animate__fadeInLeft show">
+         <h6 class="dropdown-header">Ferramentas</h6>
+         <div class="dropdown-menu-columns">
+            <div class="dropdown-menu-column">
+                                                                  <a class="dropdown-item "
+                  href="/front/project.php"
+                  accesskey="" title="Projetos">
+                  <i class="fa-fw ti ti-layout-kanban"></i>
+                  <span class='text-wrap'>
+                     Projetos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/reminder.php"
+                  accesskey="" title="Lembretes">
+                  <i class="fa-fw ti ti-note"></i>
+                  <span class='text-wrap'>
+                     Lembretes
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/rssfeed.php"
+                  accesskey="" title="Feeds RSS">
+                  <i class="fa-fw ti ti-rss"></i>
+                  <span class='text-wrap'>
+                     Feeds RSS
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/knowbaseitem.php"
+                  accesskey="b" title="Base de Conhecimento">
+                  <i class="fa-fw ti ti-lifebuoy"></i>
+                  <span class='text-wrap'>
+                     <u>B</u>ase de Conhecimento
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/reservationitem.php"
+                  accesskey="" title="Reservas">
+                  <i class="fa-fw ti ti-calendar-event"></i>
+                  <span class='text-wrap'>
+                     Reservas
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/report.php"
+                  accesskey="e" title="Relatórios">
+                  <i class="fa-fw ti ti-report"></i>
+                  <span class='text-wrap'>
+                     R<u>e</u>latórios
+                  </span>
+               </a>
+               
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/savedsearch.php"
+                  accesskey="" title="Pesquisas salvas">
+                  <i class="fa-fw ti ti-bookmarks"></i>
+                  <span class='text-wrap'>
+                     Pesquisas salvas
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item active"
+                  href="/marketplace/datainjection/front/clientinjection.form.php"
+                  accesskey="" title="Importação de dados">
+                  <i class="fa-fw fas fa-file-import"></i>
+                  <span class='text-wrap'>
+                     Importação de dados
+                  </span>
+               </a>
+               
+                                                      </div>
+         </div>
+      </div>
+   </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                          <li class="nav-item dropdown "
+       title="Administração">
+      <a class="nav-link dropdown-toggle  "
+         data-bs-toggle="dropdown" role="button"
+         aria-expanded="false">
+         <i class="fa-fw ti ti-shield-check"></i>
+         <span class="menu-label">Administração</span>
+      </a>
+      <div class="dropdown-menu animate__animated animate__fadeInLeft ">
+         <h6 class="dropdown-header">Administração</h6>
+         <div class="dropdown-menu-columns">
+            <div class="dropdown-menu-column">
+                                                                  <a class="dropdown-item "
+                  href="/front/user.php"
+                  accesskey="u" title="Usuários">
+                  <i class="fa-fw ti ti-user"></i>
+                  <span class='text-wrap'>
+                     <u>U</u>suários
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/group.php"
+                  accesskey="g" title="Grupos">
+                  <i class="fa-fw ti ti-users"></i>
+                  <span class='text-wrap'>
+                     <u>G</u>rupos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/entity.php"
+                  accesskey="n" title="Entidades">
+                  <i class="fa-fw ti ti-stack"></i>
+                  <span class='text-wrap'>
+                     E<u>n</u>tidades
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/rule.php"
+                  accesskey="" title="Regras">
+                  <i class="fa-fw ti ti-book"></i>
+                  <span class='text-wrap'>
+                     Regras
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/dictionnary.php"
+                  accesskey="" title="Dicionários">
+                  <i class="fa-fw ti ti-book"></i>
+                  <span class='text-wrap'>
+                     Dicionários
+                  </span>
+               </a>
+               
+                                                         
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/profile.php"
+                  accesskey="" title="Perfis">
+                  <i class="fa-fw ti ti-user-check"></i>
+                  <span class='text-wrap'>
+                     Perfis
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/queuednotification.php"
+                  accesskey="" title="Fila de notificação">
+                  <i class="fa-fw ti ti-notification"></i>
+                  <span class='text-wrap'>
+                     Fila de notificação
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/event.php"
+                  accesskey="" title="Logs">
+                  <i class="fa-fw ti ti-news"></i>
+                  <span class='text-wrap'>
+                     Logs
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/inventory.conf.php"
+                  accesskey="" title="Inventário">
+                  <i class="fa-fw ti ti-cloud-download"></i>
+                  <span class='text-wrap'>
+                     Inventário
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/marketplace/glpiinventory/front/menu.php"
+                  accesskey="" title="Inventário GLPI">
+                  <i class="fa-fw ti ti-settings"></i>
+                  <span class='text-wrap'>
+                     Inventário GLPI
+                  </span>
+               </a>
+               
+                                                      </div>
+         </div>
+      </div>
+   </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               <li class="nav-item dropdown "
+       title="Configurar">
+      <a class="nav-link dropdown-toggle  "
+         data-bs-toggle="dropdown" role="button"
+         aria-expanded="false">
+         <i class="fa-fw ti ti-settings"></i>
+         <span class="menu-label">Configurar</span>
+      </a>
+      <div class="dropdown-menu animate__animated animate__fadeInLeft ">
+         <h6 class="dropdown-header">Configurar</h6>
+         <div class="dropdown-menu-columns">
+            <div class="dropdown-menu-column">
+                                                                  <a class="dropdown-item "
+                  href="/front/dropdown.php"
+                  accesskey="n" title="Listas suspensas">
+                  <i class="fa-fw ti ti-edit"></i>
+                  <span class='text-wrap'>
+                     Listas suspe<u>n</u>sas
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/devices.php"
+                  accesskey="" title="Componentes">
+                  <i class="fa-fw ti ti-components"></i>
+                  <span class='text-wrap'>
+                     Componentes
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/setup.notification.php"
+                  accesskey="" title="Notificações">
+                  <i class="fa-fw ti ti-bell"></i>
+                  <span class='text-wrap'>
+                     Notificações
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/slm.php"
+                  accesskey="" title="Níveis de serviços">
+                  <i class="fa-fw ti ti-checkup-list"></i>
+                  <span class='text-wrap'>
+                     Níveis de serviços
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/config.form.php"
+                  accesskey="" title="Geral">
+                  <i class="fa-fw ti ti-adjustments"></i>
+                  <span class='text-wrap'>
+                     Geral
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/fieldunicity.php"
+                  accesskey="n" title="Unicidade de campos">
+                  <i class="fa-fw ti ti-fingerprint"></i>
+                  <span class='text-wrap'>
+                     U<u>n</u>icidade de campos
+                  </span>
+               </a>
+               
+                                                </div>
+                  <div class="dropdown-menu-column">
+                                                         <a class="dropdown-item "
+                  href="/front/crontask.php"
+                  accesskey="" title="Ações automáticas">
+                  <i class="fa-fw ti ti-settings-automation"></i>
+                  <span class='text-wrap'>
+                     Ações automáticas
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/setup.auth.php"
+                  accesskey="" title="Autenticação">
+                  <i class="fa-fw ti ti-login"></i>
+                  <span class='text-wrap'>
+                     Autenticação
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/mailcollector.php"
+                  accesskey="" title="Destinatários">
+                  <i class="fa-fw ti ti-inbox"></i>
+                  <span class='text-wrap'>
+                     Destinatários
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/link.php"
+                  accesskey="" title="Relacionamentos externos">
+                  <i class="fa-fw ti ti-link"></i>
+                  <span class='text-wrap'>
+                     Relacionamentos externos
+                  </span>
+               </a>
+               
+                                                                        <a class="dropdown-item "
+                  href="/front/marketplace.php"
+                  accesskey="" title="Plug-ins">
+                  <i class="fa-fw ti ti-puzzle"></i>
+                  <span class='text-wrap'>
+                     Plug-ins
+                  </span>
+               </a>
+               
+                                                      </div>
+         </div>
+      </div>
+   </li>
+   </ul>
+
+<script type="text/javascript">
+$(function() {
+   // below, some modifications of dropdowns menu behavior
+   document.querySelectorAll('#menu_1642638970 > .dropdown').forEach(function(menuDropdown) {
+      // prevent menu closes
+      menuDropdown.addEventListener('hide.bs.dropdown', function (event) {
+         var orig_event = event.clickEvent;
+         if (typeof orig_event != "undefined"
+             && typeof orig_event.target != "undefined") {
+            // prevent body clicking to hide menu
+            if (!document.getElementById('menu_1642638970').contains(orig_event.target)) {
+               event.preventDefault();
+               return;
+            }
+
+            // prevent menu links to close menu (waiting the page redirection)
+            if (orig_event.target.className.indexOf('dropdown-item') !== false) {
+               for (var item of document.querySelectorAll('#menu_1642638970 .dropdown-item')) {
+                  item.classList.remove('active');
+               }
+               orig_event.target.classList.add('active');
+               event.preventDefault();
+            }
+         }
+      });
+
+      // opening a sub menu close others
+      menuDropdown.addEventListener('show.bs.dropdown', function (event) {
+         $('#menu_1642638970 .nav-link').removeClass('show active');
+         $('#menu_1642638970 .nav-item').removeClass('active');
+         $('#menu_1642638970 .dropdown-menu').removeClass('show');
+      })
+   });
+
+});
+</script>
+
+
+
+                  <p class="text-start">
+                     <button class="btn btn-sm btn-ghost-secondary  mb-2 reduce-menu d-none d-md-block">
+                        <span class="menu-label">Recolher menu</span>
+                     </button>
+                  </p>
+               </div>
+                     </div>
+      </aside>
+      
+      <header class="navbar d-print-none sticky-lg-top shadow-sm navbar-light navbar-expand-md">
+         <div class="container-fluid flex-xl-nowrap pe-xl-0">
+                           
+<ol class="breadcrumb breadcrumb-alternate pe-1 pe-sm-3" aria-label="breadcrumbs">
+   <li class="breadcrumb-item text-truncate">
+      <a href="/front/central.php" title="Home">
+         <i class="ti ti-home-2"></i>
+         Home
+      </a>
+   </li>
+
+      <li class="breadcrumb-item text-truncate">
+      <a href="/front/project.php" title="Ferramentas">
+         <i class="ti ti-briefcase"></i>
+         Ferramentas
+      </a>
+   </li>
+   
+                        <li class="breadcrumb-item text-truncate">
+         <a href="/marketplace/datainjection/front/clientinjection.form.php"
+            class=""
+            title="Importação de dados" >
+            <i class="fas fa-file-import"></i>
+            Importação de dados
+         </a>
+      </li>
+      
+            <li class="breadcrumb-item text-truncate">
+         <a href="/marketplace/datainjection/front/model.php"
+            class="here"
+            title="Modelos" >
+            <i class="fas fa-layer-group"></i>
+            Modelos
+         </a>
+      </li>
+      
+   </ol>
+
+    
+    
+<ul class="nav navbar-nav border-start border-left ps-1 ps-sm-2 flex-row">
+
+<li class="nav-item">
+   <a href="/marketplace/datainjection/front/model.form.php" class="btn btn-icon btn-sm btn-secondary me-1 pe-2" title="Adicionar">
+      <i class="ti ti-plus"></i>
+      <span class="d-none d-xxl-block">Adicionar</span>
+   </a>
+</li>
+
+<li class="nav-item">
+   <a href="/marketplace/datainjection/front/model.php" class="btn btn-icon btn-sm btn-outline-secondary me-1 pe-2" title="Pesquisar">
+      <i class="ti ti-search"></i>
+      <span class="d-none d-xxl-block">Pesquisar</span>
+   </a>
+</li>
+
+
+         <li class="nav-item">
+         <a href="/marketplace/datainjection/front/clientinjection.form.php" class="btn btn-icon btn-sm btn-outline-secondary me-1 pe-2">
+            <i class='fas fa-upload' title='Injetando o arquivo' alt='Injetando o arquivo'></i>
+         </a>
+      </li>
+   
+      
+      
+</ul>
+
+
+
+                <div class="ms-lg-auto d-none d-lg-block flex-grow-1 flex-lg-grow-0">
+                     
+<form action="/front/search.php" role="search" method="get" data-submit-once>
+   <div class="input-group input-group-flat">
+      <input type="text" class="form-control" name="globalsearch" placeholder="Pesquisar…" />
+      <span class="input-group-text">
+         <button type="submit" class="btn btn-link p-0 m-0" title="Pesquisar…">
+            <span class="ti ti-search" aria-hidden="true"></span>
+         </button>
+      </span>
+   </div>
+</form>
+
+                </div>
+
+            
+            <div class="ms-md-4 d-none d-lg-block">
+               
+
+<div class="btn-group">
+         <div class="navbar-nav flex-row order-md-last user-menu">
+         <div class="nav-item dropdown">
+            <a href="#" class="nav-link d-flex lh-1 text-reset p-1 dropdown-toggle user-menu-dropdown-toggle "
+               data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                 <div class="pe-2 d-none d-xl-block">
+                     <div>Super-Admin</div>
+                                          <div class="mt-1 small text-muted" title="Entidade raiz (estrutura de árvore)"
+                          data-bs-toggle="tooltip" data-bs-placement="bottom">
+                        ...ade raiz (estrutura de árvore)
+                     </div>
+                  </div>
+
+                  
+
+
+<span class="avatar  rounded"
+      style=" background-color: #b8e87d">
+            G
+   </span>
+
+
+                           </a>
+            <div class="dropdown-menu dropdown-menu-end mt-1 dropdown-menu-arrow animate__animated animate__fadeInRight">
+               <h6 class="dropdown-header">glpi</h6>
+
+                                 
+
+<div class="dropdown dropstart">
+    <button class="dropdown-item dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <i class="ti ti-user-check"></i>
+        Super-Admin
+    </button>
+    <div class="dropdown-menu" data-bs-popper="none">
+        <span class="dropdown-header">Perfis</span>
+                    <a class="dropdown-item active" href="/front/central.php?newprofile=4">
+                <i class="ti ti-user-check"></i>
+                Super-Admin
+            </a>
+            </div>
+</div>
+
+
+    <span class="dropdown-item dropdown-item-text" title="Entidade raiz (estrutura de árvore)">
+        <i class="fa-fw ti ti-stack"></i>
+        Entidade raiz (estrutura de árvore)
+    </span>
+
+
+                  <div class="dropdown-divider"></div>
+
+                                       <a href="/ajax/switchdebug.php"
+                        class="dropdown-item "
+                        title="Alterar o modo">
+                        <i class="ti fa-fw ti-bug debug"></i>
+                        Modo de depuração desativado
+                     </a>
+                                 
+               
+               <div class="dropdown-item">
+                  <i class="ti fa-fw ti-language"></i>
+                  <form method='post' name='switchlang' action='/front/user.form.php' autocomplete='off'><select name='language' id='dropdown_language394478210' class="form-select" onChange='this.form.submit()' size='1'><option value='ar_SA'>العَرَبِيَّةُ</option><option value='bg_BG'>Български</option><option value='id_ID'>Bahasa Indonesia</option><option value='ms_MY'>Bahasa Melayu</option><option value='ca_ES'>Catal&agrave;</option><option value='cs_CZ'>Če&scaron;tina</option><option value='de_DE'>Deutsch</option><option value='da_DK'>Dansk</option><option value='et_EE'>Eesti</option><option value='en_GB'>English</option><option value='en_US'>English (US)</option><option value='es_AR'>Espa&ntilde;ol (Argentina)</option><option value='es_EC'>Espa&ntilde;ol (Ecuador)</option><option value='es_CO'>Espa&ntilde;ol (Colombia)</option><option value='es_ES'>Espa&ntilde;ol (Espa&ntilde;a)</option><option value='es_419'>Espa&ntilde;ol (Am&eacute;rica Latina)</option><option value='es_MX'>Espa&ntilde;ol (Mexico)</option><option value='es_VE'>Espa&ntilde;ol (Venezuela)</option><option value='eu_ES'>Euskara</option><option value='fr_FR'>Fran&ccedil;ais</option><option value='fr_CA'>Fran&ccedil;ais (Canada)</option><option value='fr_BE'>Fran&ccedil;ais (Belgique)</option><option value='gl_ES'>Galego</option><option value='el_GR'>&Epsilon;&lambda;&lambda;&eta;&nu;&iota;&kappa;ά</option><option value='he_IL'>עברית</option><option value='hi_IN'>हिन्दी</option><option value='hr_HR'>Hrvatski</option><option value='hu_HU'>Magyar</option><option value='it_IT'>Italiano</option><option value='kn'>ಕನ್ನಡ</option><option value='lv_LV'>Latvie&scaron;u</option><option value='lt_LT'>Lietuvių</option><option value='mn_MN'>Монгол хэл</option><option value='nl_NL'>Nederlands</option><option value='nl_BE'>Flemish</option><option value='nb_NO'>Norsk (Bokm&aring;l)</option><option value='nn_NO'>Norsk (Nynorsk)</option><option value='fa_IR'>فارسی</option><option value='pl_PL'>Polski</option><option value='pt_PT'>Portugu&ecirc;s</option><option value='pt_BR' selected>Portugu&ecirc;s do Brasil</option><option value='ro_RO'>Rom&acirc;nă</option><option value='ru_RU'>Русский</option><option value='sk_SK'>Slovenčina</option><option value='sl_SI'>Sloven&scaron;čina</option><option value='sr_RS'>Srpski</option><option value='fi_FI'>Suomi</option><option value='sv_SE'>Svenska</option><option value='vi_VN'>Tiếng Việt</option><option value='th_TH'>ภาษาไทย</option><option value='tr_TR'>T&uuml;rk&ccedil;e</option><option value='uk_UA'>Українська</option><option value='ja_JP'>日本語</option><option value='zh_CN'>简体中文</option><option value='zh_TW'>繁體中文</option><option value='ko_KR'>한국/韓國</option><option value='zh_HK'>香港</option><option value='be_BY'>Belarussian</option><option value='is_IS'>&iacute;slenska</option><option value='eo'>Esperanto</option></select><script type="text/javascript">
+//<![CDATA[
+
+$(function() {
+         const select2_el = $('#dropdown_language394478210').select2({
+            
+            width: '',
+            dropdownAutoWidth: true,
+            dropdownParent: $('#dropdown_language394478210').closest('div.modal, div.dropdown-menu, body'),
+            quietMillis: 100,
+            minimumResultsForSearch: 10,
+            matcher: function(params, data) {
+               // store last search in the global var
+               query = params;
+
+               // If there are no search terms, return all of the data
+               if ($.trim(params.term) === '') {
+                  return data;
+               }
+
+               var searched_term = getTextWithoutDiacriticalMarks(params.term);
+               var data_text = typeof(data.text) === 'string'
+                  ? getTextWithoutDiacriticalMarks(data.text)
+                  : '';
+               var select2_fuzzy_opts = {
+                  pre: '<span class="select2-rendered__match">',
+                  post: '</span>',
+               };
+
+               if (data_text.indexOf('>') !== -1 || data_text.indexOf('<') !== -1) {
+                  // escape text, if it contains chevrons (can already be escaped prior to this point :/)
+                  data_text = jQuery.fn.select2.defaults.defaults.escapeMarkup(data_text);
+               }
+
+               // Skip if there is no 'children' property
+               if (typeof data.children === 'undefined') {
+                  var match  = fuzzy.match(searched_term, data_text, select2_fuzzy_opts);
+                  if (match == null) {
+                     return false;
+                  }
+                  data.rendered_text = match.rendered_text;
+                  data.score = match.score;
+                  return data;
+               }
+
+               // `data.children` contains the actual options that we are matching against
+               // also check in `data.text` (optgroup title)
+               var filteredChildren = [];
+
+               $.each(data.children, function (idx, child) {
+                  var child_text = typeof(child.text) === 'string'
+                     ? getTextWithoutDiacriticalMarks(child.text)
+                     : '';
+
+                  if (child_text.indexOf('>') !== -1 || child_text.indexOf('<') !== -1) {
+                     // escape text, if it contains chevrons (can already be escaped prior to this point :/)
+                     child_text = jQuery.fn.select2.defaults.defaults.escapeMarkup(child_text);
+                  }
+
+                  var match_child = fuzzy.match(searched_term, child_text, select2_fuzzy_opts);
+                  var match_text  = fuzzy.match(searched_term, data_text, select2_fuzzy_opts);
+                  if (match_child !== null || match_text !== null) {
+                     if (match_text !== null) {
+                        data.score         = match_text.score;
+                        data.rendered_text = match_text.rendered;
+                     }
+
+                     if (match_child !== null) {
+                        child.score         = match_child.score;
+                        child.rendered_text = match_child.rendered;
+                     }
+                     filteredChildren.push(child);
+                  }
+               });
+
+               // If we matched any of the group's children, then set the matched children on the group
+               // and return the group object
+               if (filteredChildren.length) {
+                  var modifiedData = $.extend({}, data, true);
+                  modifiedData.children = filteredChildren;
+
+                  // You can return modified objects from here
+                  // This includes matching the `children` how you want in nested data sets
+                  return modifiedData;
+               }
+
+               // Return `null` if the term should not be displayed
+               return null;
+            },
+            templateResult: templateResult,
+            templateSelection: templateSelection,
+         })
+         .bind('setValue', function(e, value) {
+            $('#dropdown_language394478210').val(value).trigger('change');
+         })
+         $('label[for=dropdown_language394478210]').on('click', function(){ $('#dropdown_language394478210').select2('open'); });
+         $('#dropdown_language394478210').on('select2:open', function(e){
+            const search_input = document.querySelector(`.select2-search__field[aria-controls='select2-${e.target.id}-results']`);
+            if (search_input) {
+               search_input.focus();
+            }
+         });
+      });
+
+//]]>
+</script><input type="hidden" name="_glpi_csrf_token" value="d01160304c66a3cb2d15dc2e7dd2d15050d604790ec9ac2caa964cfc0ada6b95" /></form>
+               </div>
+
+               <div class="dropdown-divider"></div>
+
+               <a href="http://glpi-project.org/documentation" class="dropdown-item" title="Ajuda">
+                  <i class="ti fa-fw ti-help"></i>
+                  Ajuda
+               </a>
+
+               <a href="#" class="dropdown-item" title="Sobre"
+                  id="show_about_modal_1297830065">
+                  <i class="ti fa-fw ti-info-circle"></i>
+                  Sobre
+                                 </a>
+
+               <div class="dropdown-divider"></div>
+
+               <a href="/front/preference.php" class="dropdown-item" title="Minhas configurações">
+                  <i class="ti fa-fw ti-adjustments-alt"></i>
+                  Minhas configurações
+               </a>
+               <a href="/front/logout.php" class="dropdown-item" title="Sair">
+                  <i class="ti fa-fw ti-logout"></i>
+                  Sair
+               </a>
+            </div>
+         </div>
+      </div>
+
+      <div class="modal fade" id="about_modal_1297830065" role="dialog">
+         <div class="modal-dialog">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h4 class="modal-title">Sobre</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+               </div>
+               <div class="modal-body">
+                  <p><a href="http://glpi-project.org/" title="Powered by Teclib and contributors" class="copyright">
+                     GLPI 10.0.15
+                     Copyright (C) 2015-2024 Teclib' and contributors
+                  </a></p>
+                                 </div>
+            </div>
+         </div>
+      </div>
+
+   </div>
+
+<script type="text/javascript">
+$(function() {
+   $("#show_about_modal_1297830065").click(function(e) {
+      e.preventDefault();
+      $("#about_modal_1297830065").remove().modal("show");
+   });
+});
+</script>
+
+            </div>
+         </div>
+      </header>
+
+      
+      <div class="page-wrapper mb-0">
+         <div class="page-body container-fluid">
+            <main role="main" id="page" class="legacy">
+<div class='d-flex flex-column'><div class='row'>
+
+<div class="card col-2 d-flex flex-column responsive-toggle d-none saved-searches-panel plugindatainjectionmodel"
+     id="saved-searches-panel-921752627">
+   <div class="card-header d-flex flex-nowrap pe-0 align-items-center text-muted">
+      <i class="ti ti-star"></i>&nbsp;
+      <span class="text-truncate">
+         Pesquisas salvas
+      </span>
+
+      <li class="ms-auto btn-list me-1 flex-nowrap">
+         <a href="/front/savedsearch.php" class="btn btn-sm btn-icon btn-ghost-secondary"
+            data-bs-toggle="tooltip" data-bs-placement="bottom"
+            title="Gerenciar todas as pesquisas salvas">
+            <i class="ti ti-settings"></i>
+         </a>
+         <button class="btn btn-sm btn-icon btn-ghost-secondary ms-1 d-none d-md-block pin-saved-searches-panel"
+                 data-bs-toggle="tooltip" data-bs-placement="bottom"
+                 title="Fixar este painel na página atual">
+            <i class="ti ti-pinned"></i>
+         </button>
+         <button class="btn btn-sm btn-icon btn-ghost-secondary ms-1 close-saved-searches-panel"
+                 data-bs-toggle="tooltip" data-bs-placement="bottom"
+                 title="Fechar o painel">
+            <i class="ti ti-x"></i>
+         </button>
+      </li>
+   </div>
+
+   <div class="saved-searches-tabs">
+      <ul class="nav nav-tabs border-0" data-bs-toggle="tabs">
+         <li class="nav-item">
+            <a class="nav-link active" data-bs-target="#itemtype-filtered" data-bs-toggle="tab"
+               href="/ajax/savedsearch.php?action=display_mine&amp;itemtype=PluginDatainjectionModel">
+               Modelo
+            </a>
+         </li>
+         <li class="nav-item">
+            <a class="nav-link" data-bs-target="#all-savedsearches" data-bs-toggle="tab"
+               href="/ajax/savedsearch.php?action=display_mine&amp;inverse=true&amp;itemtype=PluginDatainjectionModel">
+               Outros
+            </a>
+         </li>
+      </ul>
+      <div class="saved-searches-panel-content tab-content">
+         <div class="list-group list-group-flush list-group-hoverable saved-searches-panel-lists tab-pane show active" id="itemtype-filtered">
+            <i class="fas fa-spinner fa-spin m-3"></i>
+         </div>
+
+         <div class="list-group list-group-flush list-group-hoverable saved-searches-panel-lists tab-pane" id="all-savedsearches">
+            <i class="fas fa-spinner fa-spin m-3"></i>
+         </div>
+      </div>
+   </div>
+
+   <div class="card-footer">
+      <div class="input-group input-group-flat filter_savedsearch">
+         <input type="text" class="form-control form-control-sm"
+                placeholder="Lista de filtros" />
+         <span class="input-group-text">
+            <a href="#" class="link-secondary clear-text" role="button" title="Clear search">
+               <i class="ti ti-x fa-xs"></i>
+            </a>
+         </span>
+      </div>
+   </div>
+</div>
+
+<script type="text/javascript">
+$(function() {
+   // init tabs
+   $('#saved-searches-panel-921752627 a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+      if ($(this).is(":hidden")) {
+         return;
+      }
+      e.preventDefault();
+
+      var tablink = $(this);
+      var url     = tablink.attr('href');
+      var target  = tablink.attr('data-bs-target');
+      var index   = tablink.closest('.nav-item').index();
+
+      $.get(url, function(data) {
+         $(target).html(data);
+
+         displayAjaxMessageAfterRedirect();
+      });
+   });
+   // load initial tab
+   $('#saved-searches-panel-921752627 a[data-bs-target]:first').trigger('shown.bs.tab');
+
+   // toggle panel
+   $(document).on('click', '.show-saved-searches', function() {
+      var clean_itemtype = $(this).data('itemtype').toLowerCase().replace('\\', '_');
+      $(".saved-searches-panel." + clean_itemtype)
+         .toggleClass('d-none')
+         .toggleClass('responsive-toggle');
+
+      $('#saved-searches-panel-921752627 a[data-bs-toggle="tab"]').trigger('shown.bs.tab');
+   });
+
+   // close panel
+   $(document).on('click', '.close-saved-searches-panel', function() {
+      $(this).closest(".saved-searches-panel")
+         .addClass('d-none')
+         .toggleClass('responsive-toggle');
+   });
+
+   // set default to a list
+   $(document).on('click', '.mark-default', function() {
+      var line = $(this).closest('.search-line');
+      var list = line.closest('.saved-searches-panel-lists');
+      var id   = line.data('id');
+      var set  = $(this).hasClass('fas') ? 0 : 1;
+
+      list.find(".search-line .mark-default")
+          .removeClass('fas')
+          .addClass('far')
+          .parent()
+            .addClass('list-item-actions');
+
+      if (set) {
+         $(this)
+            .removeClass('far')
+            .addClass('fas')
+            .parent()
+               .removeClass('list-item-actions');
+      }
+
+      $.ajax({
+         url: CFG_GLPI.root_doc + '/ajax/savedsearch.php',
+         type: 'GET',
+         data: {
+            mark_default: set,
+            id: id,
+         }
+      });
+   });
+
+   // pin panel on the left
+   $(document).on('click', '.pin-saved-searches-panel', function(e) {
+      e.preventDefault();
+      var pin_button = $(this);
+
+      $.ajax({
+         url: CFG_GLPI.root_doc + '/ajax/pin_savedsearches.php',
+         type: 'POST',
+         data: {
+            itemtype: 'PluginDatainjectionModel'
+         },
+         success: function(data) {
+            if (data.success === true) {
+               pin_button.closest(".saved-searches-panel").toggleClass('pinned');
+            }
+         }
+      });
+   });
+
+   // filter list
+   $(document).on('keyup', '.filter_savedsearch input', function(key) {
+      var _this = $(this);
+      typewatch(function () {
+         var searchtext = _this.val() + '';
+         var searchparts = searchtext.toLowerCase().split(/\s+/);
+         var _rows = _this
+            .closest('.card-footer')
+            .siblings('.saved-searches-tabs')
+            .find('.saved-searches-panel-content .savedsearches-item');
+         _rows.each(function() {
+            var _row = $(this);
+            var rowtext = _row.text().toLowerCase();
+
+            var show = true;
+
+            for (var i = 0; i < searchparts.length; i++) {
+               if (rowtext.indexOf(searchparts[i]) == -1) {
+                  show = false;
+                  break;
+               }
+            }
+
+            if (show) {
+               _row.toggleClass('d-none', false);
+            } else {
+               _row.toggleClass('d-none', true);
+            }
+         });
+      }, 250);
+   });
+
+   // clear list
+   $(document).on('click', '.filter_savedsearch .clear-text', function() {
+      $(this).closest('.filter_savedsearch').find('input').val("").trigger('keyup');
+   });
+});
+</script>
+<div class='col'><div class='d-flex card-tabs flex-column horizontal'><ul class='nav nav-tabs flex-row d-none d-md-flex' id='tabspanel'  role='tablist'><li class='nav-item '>
+               <a class='nav-link justify-content-between  d-none' data-bs-toggle='tab' title='Modelo'  href='/ajax/common.tabs.php?_glpi_tab=PluginDatainjectionModel%24main&amp;_target=%2Fmarketplace%2Fdatainjection%2Ffront%2Fmodel.form.php&amp;_itemtype=PluginDatainjectionModel&amp;id=' data-bs-target='#tab-PluginDatainjectionModel_main-1181684350'>Modelo</a></li></ul><select class='form-select border-2 border-secondary rounded-0 rounded-top d-md-none mb-2' id='tabspanel-select'><option value='0' selected>
+               Modelo
+            </option></select><div class='tab-content p-2 flex-grow-1 card ' style='min-height: 150px'><div class='tab-pane fade' role='tabpanel' id='tab-PluginDatainjectionModel_main-1181684350'></div></div></div><script type="text/javascript">
+//<![CDATA[
+
+
+         var url_hash = window.location.hash;
+         var loadTabContents = function (tablink, force_reload = false, update_session_tab = true) {
+            var url = tablink.attr('href');
+            var base_url = CFG_GLPI.url_base;
+            if (base_url === '') {
+                // If base URL is not configured, fallback to current URL domain + GLPI base dir.
+                base_url = window.location.origin + '/' + CFG_GLPI.root_doc;
+            }
+            const href_url_params = new URL(url, base_url).searchParams;
+            var target = tablink.attr('data-bs-target');
+
+            const updateCurrentTab = () => {
+                $.get(
+                  '/ajax/updatecurrenttab.php',
+                  {
+                     itemtype: 'PluginDatainjectionModel',
+                     id: '',
+                     tab_key: href_url_params.get('_glpi_tab'),
+                     withtemplate: 0
+                  }
+               ).done(function() {
+                    // try to restore the scroll on a specific anchor
+                    if (url_hash.length > 0) {
+                        // as we load content by ajax, when full page was ready, the anchor was not present
+                        // se we recall it to force the scroll.
+                        window.location.href = url_hash;
+
+                        // animate item with a flash
+                        $(url_hash).addClass('animate__animated animate__shakeX animate__slower');
+
+                        // unset hash (to avoid scrolling when changing tabs)
+                        url_hash   = '';
+                    }
+               });
+            }
+            if ($(target).html() && !force_reload) {
+                updateCurrentTab();
+                return;
+            }
+            $(target).html('<i class="fas fa-3x fa-spinner fa-pulse position-absolute m-5 start-50"></i>');
+
+            $.get(url, function(data) {
+               $(target).html(data);
+
+               $(target).closest('main').trigger('glpi.tab.loaded');
+
+               if (update_session_tab) {
+                   updateCurrentTab();
+               }
+            });
+         };
+
+         var reloadTab = function (add) {
+            var active_link = $('main #tabspanel .nav-item .nav-link.active');
+
+            // Update href and load tab contents
+            var currenthref = active_link.attr('href');
+            active_link.attr('href', currenthref + '&' + add);
+            loadTabContents(active_link, true);
+
+            // Restore href
+            active_link.attr('href', currenthref);
+         };
+
+         $(function() {
+            // Keep track of the first load which will be the tab stored in the
+            // session.
+            // In this case, it is useless to send a request to the
+            // updatecurrenttab endpoint as we already are on this tab
+            let first_load = true;
+
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+               e.preventDefault();
+               loadTabContents($(this), false, !first_load);
+            });
+
+            // load initial tab
+            $('a[data-bs-target="#tab-PluginDatainjectionModel_main-1181684350"]').tab('show');
+            first_load = false;
+
+            // select events in responsive mode
+            $('#tabspanel-select').on('change', function (e) {
+               $('#tabspanel li a').eq($(this).val()).tab('show');
+            });
+         });
+         
+
+//]]>
+</script></div></div><script type="text/javascript">
+//<![CDATA[
+
+
+            var CFG_GLPI  = {"languages":{"ar_SA":["\u0627\u0644\u0639\u064e\u0631\u064e\u0628\u0650\u064a\u064e\u0651\u0629\u064f","ar_SA.mo","ar","ar","arabic",103],"bg_BG":["\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438","bg_BG.mo","bg","bg","bulgarian",2],"id_ID":["Bahasa Indonesia","id_ID.mo","id","id","indonesian",2],"ms_MY":["Bahasa Melayu","ms_MY.mo","ms","ms","malay",2],"ca_ES":["Catal\u00e0","ca_ES.mo","ca","ca","catalan",2],"cs_CZ":["\u010ce\u0161tina","cs_CZ.mo","cs","cs","czech",10],"de_DE":["Deutsch","de_DE.mo","de","de","german",2],"da_DK":["Dansk","da_DK.mo","da","da","danish",2],"et_EE":["Eesti","et_EE.mo","et","et","estonian",2],"en_GB":["English","en_GB.mo","en-GB","en","english",2],"en_US":["English (US)","en_US.mo","en-GB","en","english",2],"es_AR":["Espa\u00f1ol (Argentina)","es_AR.mo","es","es","spanish",2],"es_EC":["Espa\u00f1ol (Ecuador)","es_EC.mo","es","es","spanish",2],"es_CO":["Espa\u00f1ol (Colombia)","es_CO.mo","es","es","spanish",2],"es_ES":["Espa\u00f1ol (Espa\u00f1a)","es_ES.mo","es","es","spanish",2],"es_419":["Espa\u00f1ol (Am\u00e9rica Latina)","es_419.mo","es","es","spanish",2],"es_MX":["Espa\u00f1ol (Mexico)","es_MX.mo","es","es","spanish",2],"es_VE":["Espa\u00f1ol (Venezuela)","es_VE.mo","es","es","spanish",2],"eu_ES":["Euskara","eu_ES.mo","eu","eu","basque",2],"fr_FR":["Fran\u00e7ais","fr_FR.mo","fr","fr","french",2],"fr_CA":["Fran\u00e7ais (Canada)","fr_CA.mo","fr","fr","french",2],"fr_BE":["Fran\u00e7ais (Belgique)","fr_BE.mo","fr","fr","french",2],"gl_ES":["Galego","gl_ES.mo","gl","gl","galician",2],"el_GR":["\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac","el_GR.mo","el","el","greek",2],"he_IL":["\u05e2\u05d1\u05e8\u05d9\u05ea","he_IL.mo","he","he","hebrew",2],"hi_IN":["\u0939\u093f\u0928\u094d\u0926\u0940","hi_IN.mo","hi","hi_IN","hindi",2],"hr_HR":["Hrvatski","hr_HR.mo","hr","hr","croatian",2],"hu_HU":["Magyar","hu_HU.mo","hu","hu","hungarian",2],"it_IT":["Italiano","it_IT.mo","it","it","italian",2],"kn":["\u0c95\u0ca8\u0ccd\u0ca8\u0ca1","kn.mo","en-GB","en","kannada",2],"lv_LV":["Latvie\u0161u","lv_LV.mo","lv","lv","latvian",2],"lt_LT":["Lietuvi\u0173","lt_LT.mo","lt","lt","lithuanian",2],"mn_MN":["\u041c\u043e\u043d\u0433\u043e\u043b \u0445\u044d\u043b","mn_MN.mo","mn","mn","mongolian",2],"nl_NL":["Nederlands","nl_NL.mo","nl","nl","dutch",2],"nl_BE":["Flemish","nl_BE.mo","nl","nl","flemish",2],"nb_NO":["Norsk (Bokm\u00e5l)","nb_NO.mo","no","nb","norwegian",2],"nn_NO":["Norsk (Nynorsk)","nn_NO.mo","no","nn","norwegian",2],"fa_IR":["\u0641\u0627\u0631\u0633\u06cc","fa_IR.mo","fa","fa","persian",2],"pl_PL":["Polski","pl_PL.mo","pl","pl","polish",2],"pt_PT":["Portugu\u00eas","pt_PT.mo","pt","pt","portuguese",2],"pt_BR":["Portugu\u00eas do Brasil","pt_BR.mo","pt-BR","pt","brazilian portuguese",2],"ro_RO":["Rom\u00e2n\u0103","ro_RO.mo","ro","en","romanian",2],"ru_RU":["\u0420\u0443\u0441\u0441\u043a\u0438\u0439","ru_RU.mo","ru","ru","russian",2],"sk_SK":["Sloven\u010dina","sk_SK.mo","sk","sk","slovak",10],"sl_SI":["Sloven\u0161\u010dina","sl_SI.mo","sl","sl","slovenian slovene",2],"sr_RS":["Srpski","sr_RS.mo","sr","sr","serbian",2],"fi_FI":["Suomi","fi_FI.mo","fi","fi","finish",2],"sv_SE":["Svenska","sv_SE.mo","sv","sv","swedish",2],"vi_VN":["Ti\u1ebfng Vi\u1ec7t","vi_VN.mo","vi","vi","vietnamese",2],"th_TH":["\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22","th_TH.mo","th","th","thai",2],"tr_TR":["T\u00fcrk\u00e7e","tr_TR.mo","tr","tr","turkish",2],"uk_UA":["\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430","uk_UA.mo","uk","en","ukrainian",2],"ja_JP":["\u65e5\u672c\u8a9e","ja_JP.mo","ja","ja","japanese",2],"zh_CN":["\u7b80\u4f53\u4e2d\u6587","zh_CN.mo","zh-CN","zh","chinese",2],"zh_TW":["\u7e41\u9ad4\u4e2d\u6587","zh_TW.mo","zh-TW","zh","chinese",2],"ko_KR":["\ud55c\uad6d\/\u97d3\u570b","ko_KR.mo","ko","ko","korean",1],"zh_HK":["\u9999\u6e2f","zh_HK.mo","zh-HK","zh","chinese",2],"be_BY":["Belarussian","be_BY.mo","be","be","belarussian",3],"is_IS":["\u00edslenska","is_IS.mo","is","en","icelandic",2],"eo":["Esperanto","eo.mo","eo","en","esperanto",2],"es_CL":["Espa\u00f1ol chileno","es_CL","es","es","spanish chilean",2]},"glpitables":[],"unicity_types":["Budget","Computer","Contact","Contract","Infocom","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Supplier","User","Certificate","Rack","Enclosure","PDU","Cluster","Item_DeviceSimcard"],"state_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","SoftwareLicense","Certificate","Enclosure","PDU","Line","Rack","SoftwareVersion","Cluster","Contract","Appliance","DatabaseInstance","Cable","Unmanaged","PassiveDCEquipment"],"asset_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","SoftwareLicense","Certificate","Unmanaged","Appliance"],"project_asset_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","DeviceMotherboard","DeviceProcessor","DeviceMemory","DeviceHardDrive","DeviceNetworkCard","DeviceDrive","DeviceControl","DeviceGraphicCard","DeviceSoundCard","DevicePci","DeviceCase","DevicePowerSupply","DeviceGeneric","DeviceBattery","DeviceFirmware","DeviceCamera","Certificate"],"document_types":["Budget","CartridgeItem","Change","Computer","ConsumableItem","Contact","Contract","Document","Entity","KnowbaseItem","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Problem","Project","ProjectTask","Reminder","Software","Line","SoftwareLicense","Supplier","Ticket","User","Certificate","Cluster","ITILFollowup","ITILSolution","ChangeTask","ProblemTask","TicketTask","Appliance","DatabaseInstance"],"consumables_types":["Group","User"],"report_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Project","Software","SoftwareLicense","Certificate"],"directconnect_types":["Monitor","Peripheral","Phone","Printer"],"infocom_types":["Cartridge","CartridgeItem","Computer","Consumable","ConsumableItem","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Line","Certificate","Domain","Appliance","Item_DeviceSimcard","Rack","Enclosure","PDU","PassiveDCEquipment","DatabaseInstance","Cable"],"reservation_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software"],"linkuser_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Certificate","Appliance","Item_DeviceSimcard","Line"],"linkgroup_types":["Computer","Consumable","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Certificate","Appliance","Item_DeviceSimcard","Line"],"linkuser_tech_types":["Computer","ConsumableItem","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Certificate","Appliance","DatabaseInstance"],"linkgroup_tech_types":["Computer","ConsumableItem","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Certificate","Appliance","DatabaseInstance"],"location_types":["Budget","CartridgeItem","ConsumableItem","Computer","Monitor","Glpi\\Socket","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Ticket","User","Certificate","Item_DeviceSimcard","Line","Appliance","PassiveDCEquipment","DataCenter","DCRoom","Rack","Enclosure","PDU","Item_DeviceMotherboard","Item_DeviceFirmware","Item_DeviceProcessor","Item_DeviceMemory","Item_DeviceHardDrive","Item_DeviceNetworkCard","Item_DeviceDrive","Item_DeviceBattery","Item_DeviceGraphicCard","Item_DeviceSoundCard","Item_DeviceControl","Item_DevicePci","Item_DeviceCase","Item_DevicePowerSupply","Item_DeviceGeneric","Item_DeviceSimcard","Item_DeviceSensor","Item_DeviceCamera"],"ticket_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Certificate","Line","DCRoom","Rack","Enclosure","Cluster","PDU","Domain","DomainRecord","Appliance","Item_DeviceSimcard","PassiveDCEquipment","DatabaseInstance","Database","Cable"],"link_types":["Budget","CartridgeItem","Computer","ConsumableItem","Contact","Contract","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","Supplier","User","Certificate","Cluster","DCRoom","Domain","Appliance","DatabaseInstance"],"dictionnary_types":["ComputerModel","ComputerType","Manufacturer","MonitorModel","MonitorType","NetworkEquipmentModel","NetworkEquipmentType","OperatingSystem","OperatingSystemServicePack","OperatingSystemVersion","PeripheralModel","PeripheralType","PhoneModel","PhoneType","Printer","PrinterModel","PrinterType","Software","OperatingSystemArchitecture","OperatingSystemKernel","OperatingSystemKernelVersion","OperatingSystemEdition","ImageResolution","ImageFormat","DatabaseInstanceType","Glpi\\SocketModel","CableType"],"helpdesk_visible_types":["Software","Appliance","DatabaseInstance"],"networkport_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Enclosure","PDU","Cluster","Unmanaged"],"networkport_instantiations":["NetworkPortEthernet","NetworkPortWifi","NetworkPortAggregate","NetworkPortAlias","NetworkPortDialup","NetworkPortLocal","NetworkPortFiberchannel"],"device_types":["DeviceMotherboard","DeviceFirmware","DeviceProcessor","DeviceMemory","DeviceHardDrive","DeviceNetworkCard","DeviceDrive","DeviceBattery","DeviceGraphicCard","DeviceSoundCard","DeviceControl","DevicePci","DeviceCase","DevicePowerSupply","DeviceGeneric","DeviceSimcard","DeviceSensor","DeviceCamera"],"socket_types":["Computer","NetworkEquipment","Peripheral","Phone","Printer","PassiveDCEquipment"],"itemdevices":["Item_DeviceMotherboard","Item_DeviceFirmware","Item_DeviceProcessor","Item_DeviceMemory","Item_DeviceHardDrive","Item_DeviceNetworkCard","Item_DeviceDrive","Item_DeviceBattery","Item_DeviceGraphicCard","Item_DeviceSoundCard","Item_DeviceControl","Item_DevicePci","Item_DeviceCase","Item_DevicePowerSupply","Item_DeviceGeneric","Item_DeviceSimcard","Item_DeviceSensor","Item_DeviceCamera"],"itemdevices_types":["Computer","NetworkEquipment","Peripheral","Phone","Printer","Enclosure"],"itemdevices_itemaffinity":["Computer"],"itemdevicememory_types":["Computer","NetworkEquipment","Peripheral","Printer","Phone"],"itemdevicepowersupply_types":["Computer","NetworkEquipment","Peripheral","Enclosure","Phone"],"itemdevicenetworkcard_types":["Computer","NetworkEquipment","Peripheral","Phone","Printer"],"itemdeviceharddrive_types":["Computer","Peripheral","NetworkEquipment","Printer","Phone"],"itemdevicebattery_types":["Computer","Peripheral","Phone","Printer"],"itemdevicefirmware_types":["Computer","Peripheral","Phone","NetworkEquipment","Printer"],"itemdevicesimcard_types":["Computer","Peripheral","Phone","NetworkEquipment","Printer"],"itemdevicegeneric_types":["*"],"itemdevicepci_types":["*"],"itemdevicesensor_types":["Computer","Peripheral","Phone"],"itemdeviceprocessor_types":["Computer","Phone"],"itemdevicesoundcard_types":["Computer"],"itemdevicegraphiccard_types":["Computer","Phone"],"itemdevicemotherboard_types":["Computer","Phone"],"itemdevicecamera_types":["Computer","Phone"],"notificationtemplates_types":["CartridgeItem","Change","ConsumableItem","Contract","CronTask","DBConnection","FieldUnicity","Infocom","MailCollector","ObjectLock","PlanningRecall","Problem","Project","ProjectTask","Reservation","SoftwareLicense","Ticket","User","SavedSearch_Alert","Certificate","Glpi\\Marketplace\\Controller","Domain"],"contract_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Project","Line","Software","SoftwareLicense","Certificate","DCRoom","Rack","Enclosure","Cluster","PDU","Appliance","Domain","DatabaseInstance","Item_DeviceMotherboard","Item_DeviceFirmware","Item_DeviceProcessor","Item_DeviceMemory","Item_DeviceHardDrive","Item_DeviceNetworkCard","Item_DeviceDrive","Item_DeviceBattery","Item_DeviceGraphicCard","Item_DeviceSoundCard","Item_DeviceControl","Item_DevicePci","Item_DeviceCase","Item_DevicePowerSupply","Item_DeviceGeneric","Item_DeviceSimcard","Item_DeviceSensor","Item_DeviceCamera"],"union_search_type":{"ReservationItem":"reservation_types","AllAssets":"asset_types"},"systeminformations_types":["AuthLDAP","DBConnection","MailCollector","Plugin"],"rulecollections_types":["RuleImportAssetCollection","RuleImportEntityCollection","RuleLocationCollection","RuleMailCollectorCollection","RuleRightCollection","RuleSoftwareCategoryCollection","RuleTicketCollection","RuleAssetCollection"],"planning_types":["ChangeTask","ProblemTask","Reminder","TicketTask","ProjectTask","PlanningExternalEvent"],"planning_add_types":["PlanningExternalEvent"],"caldav_supported_components":["VEVENT","VJOURNAL"],"globalsearch_types":["Computer","Contact","Contract","Document","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","SoftwareLicense","Ticket","Problem","Change","User","Group","Project","Supplier","Budget","Certificate","Line","Datacenter","DCRoom","Enclosure","PDU","Rack","Cluster","PassiveDCEquipment","Domain","Appliance"],"number_format":"0","decimal_number":"2","debug_lang":1,"debug_vars":1,"debug_sql":1,"user_pref_field":["backcreated","csv_delimiter","date_format","default_requesttypes_id","display_count_on_home","duedatecritical_color","duedatecritical_less","duedatecritical_unit","duedateok_color","duedatewarning_color","duedatewarning_less","duedatewarning_unit","followup_private","is_ids_visible","keep_devices_when_purging_item","language","list_limit","lock_autolock_mode","lock_directunlock_notification","names_format","notification_to_myself","number_format","pdffont","priority_1","priority_2","priority_3","priority_4","priority_5","priority_6","refresh_views","set_default_tech","set_default_requester","show_count_on_tabs","show_jobs_at_login","task_private","task_state","use_flat_dropdowntree","use_flat_dropdowntree_on_search_result","palette","page_layout","highcontrast_css","default_dashboard_central","default_dashboard_assets","default_dashboard_helpdesk","default_dashboard_mini_ticket","default_central_tab","fold_menu","fold_search","savedsearches_pinned","richtext_layout","timeline_order","itil_layout","timeline_action_btn_layout","timeline_date_format"],"lock_lockable_objects":["Budget","Change","Contact","Contract","Document","CartridgeItem","Computer","ConsumableItem","Entity","Group","KnowbaseItem","Line","Link","Monitor","NetworkEquipment","NetworkName","Peripheral","Phone","Printer","Problem","Profile","Project","Reminder","RSSFeed","Software","Supplier","Ticket","User","SoftwareLicense","Certificate"],"inventory_types":["Computer","Phone","Printer","NetworkEquipment"],"inventory_lockable_objects":["Computer_Item","Item_SoftwareLicense","Item_SoftwareVersion","Item_Disk","ComputerVirtualMachine","ComputerAntivirus","NetworkPort","NetworkName","IPAddress","Item_OperatingSystem","Item_DeviceBattery","Item_DeviceCase","Item_DeviceControl","Item_DeviceDrive","Item_DeviceFirmware","Item_DeviceGeneric","Item_DeviceGraphicCard","Item_DeviceHardDrive","Item_DeviceMemory","Item_DeviceMotherboard","Item_DeviceNetworkCard","Item_DevicePci","Item_DevicePowerSupply","Item_DeviceProcessor","Item_DeviceSensor","Item_DeviceSimcard","Item_DeviceSoundCard","DatabaseInstance","Item_RemoteManagement","Monitor","Domain_Item"],"kb_types":["Budget","Change","Computer","Contract","Entity","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Problem","Project","Software","SoftwareLicense","Supplier","Ticket","Certificate","Appliance","DatabaseInstance"],"certificate_types":["Computer","NetworkEquipment","Peripheral","Phone","Printer","SoftwareLicense","User","Domain","Appliance","DatabaseInstance"],"rackable_types":["Computer","Monitor","NetworkEquipment","Peripheral","Enclosure","PDU","PassiveDCEquipment"],"cluster_types":["Computer","NetworkEquipment"],"operatingsystem_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer"],"software_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer"],"disk_types":["Computer","NetworkEquipment","Phone","Printer"],"kanban_types":["Project"],"domain_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","Appliance","Certificate","DatabaseInstance","Database","Unmanaged"],"appliance_types":["Computer","Monitor","NetworkEquipment","Peripheral","Phone","Printer","Software","Appliance","Cluster","DatabaseInstance","Database"],"appliance_relation_types":["Location","Network","Domain"],"remote_management_types":["Computer","Phone"],"databaseinstance_types":["Computer"],"agent_types":["Computer","Phone"],"javascript":{"central":{"central":["fullcalendar","planning","masonry","tinymce","dashboard"]},"assets":{"dashboard":["dashboard"],"rack":["gridstack","rack"],"printer":["dashboard","fullcalendar","reservations"],"cable":["cable"],"socket":["cable"],"networkport":["dashboard"],"computer":["fullcalendar","reservations"],"monitor":["fullcalendar","reservations"],"networkequipment":["fullcalendar","reservations"],"peripheral":["fullcalendar","reservations"],"phone":["fullcalendar","reservations"],"software":["fullcalendar","reservations"]},"helpdesk":{"dashboard":["dashboard"],"planning":["clipboard","fullcalendar","tinymce","planning"],"ticket":["rateit","tinymce","kanban","dashboard"],"problem":["tinymce","kanban","sortable"],"change":["tinymce","kanban","sortable"],"stat":["charts","rateit"]},"tools":{"project":["kanban","tinymce","sortable"],"knowbaseitem":["tinymce"],"knowbaseitemtranslation":["tinymce"],"reminder":["tinymce"],"remindertranslation":["tinymce"],"reservationitem":["fullcalendar","reservations"]},"management":{"datacenter":{"dcroom":["gridstack","rack"]}},"config":{"commondropdown":{"ITILFollowupTemplate":["tinymce"],"ProjectTaskTemplate":["tinymce"],"SolutionTemplate":["tinymce"],"TaskTemplate":["tinymce"]},"notification":{"notificationtemplate":["tinymce"]},"plugin":{"marketplace":["marketplace"]},"config":["clipboard","tinymce"]},"admin":{"0":"clipboard","1":"sortable","pluginglpiinventorymenu":["dashboard","gridstack","charts","clipboard","sortable"]},"preference":["clipboard"],"self-service":["tinymce","fullcalendar","reservations"],"tickets":{"ticket":["tinymce"]},"create_ticket":["tinymce"],"reservation":["tinymce","fullcalendar","reservations"],"faq":["tinymce"]},"max_time_for_count":200,"default_impact_asset_types":{"Appliance":"pics\/impact\/appliance.png","Cluster":"pics\/impact\/cluster.png","Computer":"pics\/impact\/computer.png","Datacenter":"pics\/impact\/datacenter.png","DCRoom":"pics\/impact\/dcroom.png","Domain":"pics\/impact\/domain.png","Enclosure":"pics\/impact\/enclosure.png","Monitor":"pics\/impact\/monitor.png","NetworkEquipment":"pics\/impact\/networkequipment.png","PDU":"pics\/impact\/pdu.png","Peripheral":"pics\/impact\/peripheral.png","Phone":"pics\/impact\/phone.png","Printer":"pics\/impact\/printer.png","Rack":"pics\/impact\/rack.png","Software":"pics\/impact\/software.png","DatabaseInstance":"pics\/impact\/databaseinstance.png"},"impact_asset_types":{"Appliance":"pics\/impact\/appliance.png","Cluster":"pics\/impact\/cluster.png","Computer":"pics\/impact\/computer.png","Datacenter":"pics\/impact\/datacenter.png","DCRoom":"pics\/impact\/dcroom.png","Domain":"pics\/impact\/domain.png","Enclosure":"pics\/impact\/enclosure.png","Monitor":"pics\/impact\/monitor.png","NetworkEquipment":"pics\/impact\/networkequipment.png","PDU":"pics\/impact\/pdu.png","Peripheral":"pics\/impact\/peripheral.png","Phone":"pics\/impact\/phone.png","Printer":"pics\/impact\/printer.png","Rack":"pics\/impact\/rack.png","Software":"pics\/impact\/software.png","DatabaseInstance":"pics\/impact\/databaseinstance.png","AuthLDAP":"pics\/impact\/authldap.png","CartridgeItem":"pics\/impact\/cartridgeitem.png","Contract":"pics\/impact\/contract.png","CronTask":"pics\/impact\/crontask.png","DeviceSimcard":"pics\/impact\/devicesimcard.png","Entity":"pics\/impact\/entity.png","Group":"pics\/impact\/group.png","ITILCategory":"pics\/impact\/itilcategory.png","Line":"pics\/impact\/line.png","Location":"pics\/impact\/location.png","MailCollector":"pics\/impact\/mailcollector.png","Notification":"pics\/impact\/notification.png","Profile":"pics\/impact\/profile.png","Project":"pics\/impact\/project.png","SLM":"pics\/impact\/slm.png","SoftwareLicense":"pics\/impact\/softwarelicense.png","Supplier":"pics\/impact\/supplier.png","User":"pics\/impact\/user.png","Database":"pics\/impact\/database.png"},"root_doc":"","typedoc_icon_dir":"\/pics\/icones","glpitablesitemtype":{"Config":"glpi_configs","Plugin":"glpi_plugins","User":"glpi_users","Profile_User":"glpi_profiles_users","Entity":"glpi_entities"},"glpiitemtypetables":{"glpi_configs":"Config","glpi_plugins":"Plugin","glpi_users":"User","glpi_profiles_users":"Profile_User","glpi_entities":"Entity"},"version":"10.0.15","show_jobs_at_login":"0","cut":"250","list_limit":"20","list_limit_max":"50","url_maxlength":"30","event_loglevel":"5","notifications_mailing":"0","admin_email_name":"","from_email":"","from_email_name":"","noreply_email":"","noreply_email_name":"","replyto_email_name":"","mailing_signature":"SIGNATURE","use_anonymous_helpdesk":"0","use_anonymous_followups":"0","language":"pt_BR","priority_1":"#fff2f2","priority_2":"#ffe0e0","priority_3":"#ffcece","priority_4":"#ffbfbf","priority_5":"#ffadad","priority_6":"#ff5555","date_tax":"2005-12-31","cas_host":"","cas_port":"443","cas_uri":"","cas_logout":"","cas_version":"CAS_VERSION_2_0","existing_auth_server_field_clean_domain":"0","planning_begin":"08:00:00","planning_end":"20:00:00","utf8_conv":"1","use_public_faq":"0","url_base":"http:\/\/glpi.localhost","show_link_in_mail":"0","text_login":"&#60;p&#62;Bem-vindo ao software de gerenciamento da Frente corretora.\u00a0&#60;\/p&#62;","founded_new_version":"","dropdown_max":"100","ajax_wildcard":"*","ajax_limit_count":"10","is_users_auto_add":"1","date_format":"0","csv_delimiter":";","is_ids_visible":"0","smtp_mode":"0","smtp_host":"","smtp_port":"25","smtp_username":"","smtp_oauth_provider":"","proxy_name":"","proxy_port":"8080","proxy_user":"","add_followup_on_update_ticket":"1","keep_tickets_on_delete":"0","time_step":"5","helpdesk_doc_url":"","central_doc_url":"","documentcategories_id_forticket":"0","monitors_management_restrict":"2","phones_management_restrict":"2","peripherals_management_restrict":"2","printers_management_restrict":"2","use_log_in_files":"1","time_offset":"0","is_contact_autoupdate":"1","is_user_autoupdate":"1","is_group_autoupdate":"1","is_location_autoupdate":"1","state_autoupdate_mode":"0","is_contact_autoclean":"0","is_user_autoclean":"0","is_group_autoclean":"0","is_location_autoclean":"0","state_autoclean_mode":"0","use_flat_dropdowntree":"0","use_flat_dropdowntree_on_search_result":"1","use_autoname_by_entity":"1","softwarecategories_id_ondelete":"1","x509_email_field":"","x509_cn_restrict":"","x509_o_restrict":"","x509_ou_restrict":"","default_mailcollector_filesize_max":"2097152","followup_private":"0","task_private":"0","default_software_helpdesk_visible":"1","names_format":"0","default_requesttypes_id":"1","use_noright_users_add":"1","cron_limit":"5","priority_matrix":{"1":{"1":1,"2":1,"3":2,"4":2,"5":2},"2":{"1":1,"2":2,"3":2,"4":3,"5":3},"3":{"1":2,"2":2,"3":3,"4":4,"5":4},"4":{"1":2,"2":3,"3":4,"4":4,"5":5},"5":{"1":2,"2":3,"3":4,"4":5,"5":5}},"urgency_mask":"62","impact_mask":"62","user_deleted_ldap":"0","user_restored_ldap":"0","auto_create_infocoms":"0","use_slave_for_search":"0","show_count_on_tabs":"1","refresh_views":"0","set_default_tech":"1","allow_search_view":"2","allow_search_all":"0","allow_search_global":"1","display_count_on_home":"5","use_password_security":"0","password_min_length":"8","password_need_number":"1","password_need_letter":"1","password_need_caps":"1","password_need_symbol":"1","use_check_pref":"0","notification_to_myself":"1","duedateok_color":"#06ff00","duedatewarning_color":"#ffb800","duedatecritical_color":"#ff0000","duedatewarning_less":"20","duedatecritical_less":"5","duedatewarning_unit":"%","duedatecritical_unit":"%","realname_ssofield":"","firstname_ssofield":"","email1_ssofield":"","email2_ssofield":"","email3_ssofield":"","email4_ssofield":"","phone_ssofield":"","phone2_ssofield":"","mobile_ssofield":"","comment_ssofield":"","title_ssofield":"","category_ssofield":"","language_ssofield":"","entity_ssofield":"","registration_number_ssofield":"","ssovariables_id":"0","ssologout_url":"","translate_kb":"0","translate_dropdowns":"0","translate_reminders":"0","pdffont":"dejavusans","keep_devices_when_purging_item":"0","maintenance_mode":"0","maintenance_text":"","attach_ticket_documents_to_mail":"0","backcreated":"0","task_state":"1","palette":"auror_dark","page_layout":"vertical","fold_menu":"0","fold_search":"0","savedsearches_pinned":"0","timeline_order":"natural","itil_layout":"","richtext_layout":"classic","lock_use_lock_item":"0","lock_autolock_mode":"1","lock_directunlock_notification":"0","lock_item_list":[],"lock_lockprofile_id":"8","set_default_requester":"1","highcontrast_css":"0","default_central_tab":"0","smtp_check_certificate":"1","enable_api":"0","enable_api_login_credentials":"0","enable_api_login_external_token":"1","url_base_api":"http:\/\/glpi.localhost\/apirest.php\/","login_remember_time":"604800","login_remember_default":"1","use_notifications":"0","notifications_ajax":"0","notifications_ajax_check_interval":"5","notifications_ajax_sound":null,"notifications_ajax_icon_url":"\/pics\/glpi.png","dbversion":"10.0.15@2eed74704cb07e0bac48b933cbd5c1c356f09629","smtp_max_retries":"5","smtp_sender":null,"instance_uuid":null,"registration_uuid":"4CW4aktSmfx9PZNhrQG8I1qiimTw77vTePW86Gyg","smtp_retry_time":"5","purge_addrelation":"0","purge_deleterelation":"0","purge_createitem":"0","purge_deleteitem":"0","purge_restoreitem":"0","purge_updateitem":"0","purge_item_software_install":"0","purge_software_item_install":"0","purge_software_version_install":"0","purge_infocom_creation":"0","purge_profile_user":"0","purge_group_user":"0","purge_adddevice":"0","purge_updatedevice":"0","purge_deletedevice":"0","purge_connectdevice":"0","purge_disconnectdevice":"0","purge_userdeletedfromldap":"0","purge_comments":"0","purge_datemod":"0","purge_all":"0","purge_user_auth_changes":"0","purge_plugins":"0","purge_refusedequipment":"0","display_login_source":"1","devices_in_menu":["Item_DeviceSimcard"],"password_expiration_delay":"-1","password_expiration_notice":"-1","password_expiration_lock_delay":"-1","default_dashboard_central":"central","default_dashboard_assets":"assets","default_dashboard_helpdesk":"assistance","default_dashboard_mini_ticket":"mini_tickets","impact_enabled_itemtypes":"[\"Appliance\",\"Cluster\",\"Computer\",\"Datacenter\",\"DCRoom\",\"Domain\",\"Enclosure\",\"Monitor\",\"NetworkEquipment\",\"PDU\",\"Peripheral\",\"Phone\",\"Printer\",\"Rack\",\"Software\",\"DatabaseInstance\"]","document_max_size":"2","planning_work_days":[0,1,2,3,4,5,6],"system_user":"6","support_legacy_data":"0","initialized_rules_collections":"[\"RuleImportAssetCollection\",\"RuleMailCollectorCollection\",\"RuleRightCollection\",\"RuleSoftwareCategoryCollection\",\"RuleTicketCollection\",\"RuleAssetCollection\",\"RuleDictionnaryOperatingSystemCollection\",\"RuleDictionnaryOperatingSystemVersionCollection\",\"RuleDictionnaryOperatingSystemEditionCollection\"]","timeline_action_btn_layout":"0","timeline_date_format":"0","enabled_inventory":"1","import_software":"1","import_volume":"1","import_antivirus":"1","import_registry":"1","import_process":"1","import_vm":"1","import_monitor_on_partial_sn":"0","import_unmanaged":"1","component_processor":"1","component_memory":"1","component_harddrive":"1","component_networkcard":"1","component_graphiccard":"1","component_soundcard":"1","component_drive":"1","component_networkdrive":"1","component_networkcardvirtual":"1","component_control":"1","component_battery":"1","component_simcard":"1","states_id_default":"1","entities_id_default":"0","location":"0","group":"0","vm_type":"0","vm_components":"0","vm_as_computer":"1","component_removablemedia":"1","component_powersupply":"1","inventory_frequency":"24","import_monitor":"1","import_printer":"1","import_peripheral":"1","stale_agents_delay":"50","stale_agents_action":"[\"0\"]","stale_agents_status":"0","marketplace_replace_plugins":"2","glpi_network_uuid":"ydh5zXee0UGGy8tFuxY0KMafUlAcSebXqx5nOt9f","specif_entities_tables":["glpi_plugin_glpiinventory_ipranges"],"threads_networkdiscovery":"20","threads_networkinventory":"10","timeout_networkdiscovery":"1","timeout_networkinventory":"15"};
+            var GLPI_PLUGINS_PATH = {"glpiinventory":"marketplace\/glpiinventory","datainjection":"marketplace\/datainjection"};
+        
+
+//]]>
+</script>
+            </main>          </div>       </div>    </div> 
+   <div class="floating-buttons d-inline-flex">
+      <span class="btn btn-secondary d-none me-1" id="backtotop">
+         <i class="fas fa-arrow-up" title="Voltar ao início da página">
+            <span class="visually-hidden">Topo da página</span>
+         </i>
+      </span>
+   </div>
+
+   
+         <script type="text/javascript" src="/public/lib/leaflet.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/flatpickr.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/flatpickr_buttons_plugin.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/flatpickr/l10n/pt.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/photoswipe.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/gridstack.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/sortable.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/clipboard.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/chartist.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/jquery-file-upload.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/fileupload.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/fuzzy.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/fuzzysearch.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/glpi_dialog.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/log_filters.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/public/lib/select2/js/i18n/pt-BR.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/js/misc.min.js?v=721af56f1f3b03f6e5b9aae6e4596f2bd5bdd145"></script>
+         <script type="text/javascript" src="/marketplace/datainjection/js/datainjection.js?v=df4f6a46febc46750174e9a5815bbaad3aeb7ca4"></script>
+   
+   
+</body>
+</html>
